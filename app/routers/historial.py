@@ -32,7 +32,7 @@ async def get_transacciones(request: Request) -> Any:
 
     # Manual validation to be able to convert specific business validation
     # errors into 400 as requested by the PRD/tests.
-    params = dict(request.query_params)
+    params: dict[str, Any] = dict(request.query_params)
     try:
         qp = HistorialQueryParams(**params)
     except ValidationError as e:  # pydantic validation errors

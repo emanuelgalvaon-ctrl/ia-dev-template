@@ -1,6 +1,15 @@
 from __future__ import annotations
 
 from datetime import date
+from typing import TypedDict
+
+
+class Transaction(TypedDict):
+    id: str
+    fecha: date
+    pan: str
+    monto: int
+    estado: str
 
 
 class HistorialRepo:
@@ -12,7 +21,7 @@ class HistorialRepo:
 
     def __init__(self) -> None:
         # Fixed sample data (5 transactions)
-        self._data = [
+        self._data: list[Transaction] = [
             {
                 "id": "tx1",
                 "fecha": date(2026, 5, 12),
@@ -50,13 +59,13 @@ class HistorialRepo:
             },
         ]
 
-    def list_all(self) -> list[dict]:
+    def list_all(self) -> list[Transaction]:
         return list(self._data)
 
-    def query_by_date_range(self, desde: date, hasta: date) -> list[dict]:
+    def query_by_date_range(self, desde: date, hasta: date) -> list[Transaction]:
         return [t for t in self._data if desde <= t["fecha"] <= hasta]
 
-    def filter(self, desde: date, hasta: date, estado: str | None = None) -> list[dict]:
+    def filter(self, desde: date, hasta: date, estado: str | None = None) -> list[Transaction]:
         items = self.query_by_date_range(desde, hasta)
         if estado:
             items = [t for t in items if t.get("estado") == estado]

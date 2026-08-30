@@ -55,7 +55,7 @@ def _call_llm(llm_client: Any, messages: list[dict[str, str]], model: str) -> st
     content = response.choices[0].message.content
     if not content:
         raise ValueError("El LLM devolvió una respuesta vacía.")
-    return content
+    return str(content)
 
 
 def run_agent(question: str, llm_client: Any, model: str = DEFAULT_MODEL) -> str:
